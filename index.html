@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keep It Handsome Barbershop — Tampines</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:    #FAF8F4;
+  --warm:     #F2EEE7;
+  --hunter:   #1C2B22;
+  --hunter-l: #253628;
+  --gold:     #C8960C;
+  --gold-l:   #E8B020;
+  --gold-bg:  #FBF3E0;
+  --navy:     #1A1F2E;
+  --ink:      #1A1C1E;
+  --muted:    #72716C;
+  --line:     rgba(26,28,30,0.1);
+  --white:    #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 6%;
+  background: rgba(250,248,244,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.35rem; letter-spacing: 0.1em;
+  color: var(--hunter); text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--hunter); }
+.nav-cta {
+  padding: 0.5rem 1.4rem; background: var(--hunter);
+  color: var(--gold) !important; border-radius: 2px;
+  font-weight: 600 !important; letter-spacing: 0.08em !important;
+}
+.nav-cta:hover { background: var(--hunter-l) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; padding-top: 64px;
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+
+.hero-left {
+  background: var(--hunter);
+  padding: 8% 7% 8% 10%;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -55deg, transparent, transparent 50px,
+    rgba(200,150,12,0.04) 50px, rgba(200,150,12,0.04) 51px
+  );
+}
+.hero-left::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold), transparent 70%);
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 0.8rem; margin-bottom: 2.2rem;
+  opacity: 0; animation: up 0.6s 0.1s ease forwards; position: relative; z-index: 1;
+}
+.eyebrow-line { width: 28px; height: 2px; background: var(--gold); }
+.eyebrow-text { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 7.5vw, 7rem);
+  line-height: 0.95; letter-spacing: 0.04em;
+  color: var(--cream); margin-bottom: 1.8rem;
+  opacity: 0; animation: up 0.8s 0.2s ease forwards; position: relative; z-index: 1;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-title .outline { -webkit-text-stroke: 1.5px var(--gold); color: transparent; }
+
+.hero-desc {
+  font-size: 0.9rem; font-weight: 300; color: rgba(250,248,244,0.6);
+  line-height: 1.9; max-width: 380px; margin-bottom: 2.5rem;
+  opacity: 0; animation: up 0.7s 0.35s ease forwards; position: relative; z-index: 1;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; align-items: center; margin-bottom: 3.5rem;
+  opacity: 0; animation: up 0.7s 0.5s ease forwards; position: relative; z-index: 1;
+}
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem; background: var(--gold); color: var(--hunter);
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px; transition: all 0.2s;
+}
+.btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200,150,12,0.3); }
+.btn-ghost-g {
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(250,248,244,0.5); text-decoration: none;
+  display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s;
+}
+.btn-ghost-g:hover { color: var(--cream); }
+.btn-ghost-g::after { content: '→'; }
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: rgba(200,150,12,0.15);
+  opacity: 0; animation: up 0.7s 0.65s ease forwards; position: relative; z-index: 1;
+}
+.hstat {
+  padding: 1rem 1.2rem; background: rgba(255,255,255,0.04);
+  display: flex; flex-direction: column; gap: 0.25rem;
+}
+.hstat-n { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--gold); line-height: 1; letter-spacing: 0.06em; }
+.hstat-l { font-size: 0.65rem; color: rgba(250,248,244,0.4); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Hero right */
+.hero-right {
+  background: var(--cream);
+  padding: 8% 8% 8% 7%;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.2rem;
+  position: relative; overflow: hidden;
+}
+.hero-right::before {
+  content: 'KIH';
+  position: absolute; font-family: 'Bebas Neue', sans-serif;
+  font-size: 22vw; color: rgba(26,43,34,0.04);
+  bottom: -2rem; right: -2rem; letter-spacing: 0.1em;
+  pointer-events: none; line-height: 1;
+}
+
+.walkin-card {
+  background: var(--gold-bg); border: 1px solid rgba(200,150,12,0.25);
+  border-radius: 8px; padding: 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+  opacity: 0; animation: up 0.7s 0.4s ease forwards; position: relative; z-index: 1;
+}
+.wc-icon { font-size: 1.6rem; flex-shrink: 0; }
+.wc-body { display: flex; flex-direction: column; gap: 2px; }
+.wc-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 0.06em; color: var(--hunter); }
+.wc-sub { font-size: 0.78rem; color: var(--muted); font-weight: 300; }
+
+.price-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--line); border-radius: 8px; overflow: hidden;
+  opacity: 0; animation: up 0.7s 0.55s ease forwards; position: relative; z-index: 1;
+}
+.pc { background: var(--white); padding: 1.2rem; transition: background 0.2s; }
+.pc:hover { background: var(--warm); }
+.pc-type { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; font-weight: 500; }
+.pc-name { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.04em; color: var(--hunter); margin-bottom: 0.2rem; }
+.pc-price { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+
+.rev-snippet {
+  background: var(--hunter); border-radius: 8px; padding: 1.3rem;
+  opacity: 0; animation: up 0.7s 0.7s ease forwards; position: relative; z-index: 1;
+}
+.rs-stars { color: var(--gold); font-size: 0.78rem; margin-bottom: 0.5rem; }
+.rs-text { font-size: 0.84rem; font-style: italic; color: rgba(250,248,244,0.7); line-height: 1.65; margin-bottom: 0.5rem; font-weight: 300; }
+.rs-name { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* STRIP */
+.strip {
+  background: var(--gold); padding: 0.9rem 10%;
+  display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap;
+}
+.strip-item {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--hunter); display: flex; align-items: center; gap: 0.5rem;
+}
+.strip-item::before { content: '✦'; font-size: 0.5rem; }
+
+/* SERVICES */
+.services { padding: 6rem 10%; background: var(--white); }
+.sec-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: 0.04em;
+  color: var(--hunter); margin-bottom: 3rem; line-height: 1;
+}
+.sec-title .outline { -webkit-text-stroke: 1.5px var(--hunter); color: transparent; }
+
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
+.svc-cell {
+  background: var(--white); padding: 2rem;
+  border-bottom: 3px solid transparent; transition: all 0.25s; cursor: default;
+}
+.svc-cell:hover { background: var(--warm); border-bottom-color: var(--gold); }
+.sc-num { font-family: 'Bebas Neue', sans-serif; font-size: 0.8rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 0.8rem; }
+.sc-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--hunter); margin-bottom: 0.3rem; }
+.sc-price { font-size: 0.95rem; font-weight: 700; color: var(--gold); margin-bottom: 0.4rem; }
+.sc-price span { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.sc-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+/* ABOUT */
+.about {
+  padding: 5.5rem 10%; background: var(--hunter);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.about-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.about-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4rem); letter-spacing: 0.04em;
+  color: var(--cream); line-height: 1; margin-bottom: 1.5rem;
+}
+.about-title .gold { color: var(--gold); }
+.about-text { font-size: 0.9rem; color: rgba(250,248,244,0.55); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+.about-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.about-list li {
+  font-size: 0.86rem; color: rgba(250,248,244,0.55);
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.about-list li::before { content: '✦'; color: var(--gold); font-size: 0.5rem; margin-top: 5px; flex-shrink: 0; }
+
+.about-facts { display: flex; flex-direction: column; gap: 1px; background: rgba(200,150,12,0.12); }
+.fact { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.5rem; background: rgba(255,255,255,0.04); transition: background 0.2s; }
+.fact:hover { background: rgba(200,150,12,0.06); }
+.fact-label { font-size: 0.82rem; color: rgba(250,248,244,0.5); font-weight: 300; }
+.fact-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.06em; color: var(--gold); }
+
+/* REVIEWS */
+.reviews { padding: 5.5rem 10%; background: var(--warm); }
+.reviews-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.rev { background: var(--white); border-radius: 8px; padding: 2rem; border: 1px solid rgba(26,28,30,0.06); transition: all 0.2s; }
+.rev:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,43,34,0.08); }
+.rev-stars { color: var(--gold); font-size: 0.82rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.rev-text { font-size: 0.88rem; font-style: italic; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; font-weight: 300; }
+.rev-name { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--hunter); }
+
+/* INFO */
+.info { padding: 5rem 10%; background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+.info-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.06em; color: var(--hunter); padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); margin-bottom: 1.5rem; }
+.hours-list { list-style: none; display: flex; flex-direction: column; }
+.hours-list li { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 0.65rem 0; border-bottom: 1px solid var(--warm); color: var(--muted); }
+.hours-list li span:first-child { color: var(--ink); font-weight: 500; }
+.hours-note { margin-top: 1rem; padding: 0.8rem 1rem; background: var(--gold-bg); border-left: 3px solid var(--gold); font-size: 0.82rem; color: #7A5800; font-weight: 500; }
+
+.addr-box { background: var(--warm); border-radius: 8px; padding: 1.4rem; margin-bottom: 1.2rem; font-size: 0.88rem; color: var(--muted); line-height: 1.8; }
+.addr-box strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.06em; color: var(--hunter); margin-bottom: 0.3rem; }
+
+.cbtns { display: flex; flex-direction: column; gap: 0.75rem; }
+.cbtn { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.4rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+.cbtn-wa { background: #25D366; color: white; }
+.cbtn-wa:hover { background: #1EBD5A; transform: translateY(-1px); }
+.cbtn-tel { background: var(--hunter); color: var(--gold); }
+.cbtn-tel:hover { background: var(--hunter-l); }
+.cbtn-ig { background: var(--warm); color: var(--hunter); border: 1px solid var(--line); }
+.cbtn-ig:hover { background: var(--gold-bg); border-color: rgba(200,150,12,0.3); }
+
+/* CTA */
+.cta { padding: 6rem 10%; text-align: center; background: var(--hunter); position: relative; overflow: hidden; }
+.cta::before {
+  content: 'KIH';
+  position: absolute; font-family: 'Bebas Neue', sans-serif;
+  font-size: 30vw; color: rgba(200,150,12,0.06);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; letter-spacing: 0.1em; white-space: nowrap; line-height: 1;
+}
+.cta-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(200,150,12,0.7); margin-bottom: 1rem; position: relative; z-index: 1; }
+.cta-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); letter-spacing: 0.04em; color: var(--cream); margin-bottom: 1rem; line-height: 1; position: relative; z-index: 1; }
+.cta-title .gold { color: var(--gold); }
+.cta-sub { font-size: 0.95rem; color: rgba(250,248,244,0.55); margin-bottom: 2.5rem; font-weight: 300; position: relative; z-index: 1; }
+.cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-gold-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.2rem; background: var(--gold); color: var(--hunter);
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px; transition: all 0.2s;
+}
+.btn-gold-cta:hover { background: var(--gold-l); transform: translateY(-2px); }
+.btn-out-h {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.2rem; border: 1.5px solid rgba(200,150,12,0.4);
+  color: rgba(250,248,244,0.7); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 2px; transition: all 0.2s;
+}
+.btn-out-h:hover { border-color: var(--gold); color: var(--gold); }
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 2rem 10%;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: rgba(250,248,244,0.2);
+  border-top: 3px solid var(--gold);
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.1em; color: rgba(200,150,12,0.6); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 10% 7%; }
+  .hero-right { padding: 7% 7% 10%; }
+  .hero-right::before { display: none; }
+  .strip { gap: 1rem; padding: 0.9rem 7%; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; gap: 3rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .info { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .price-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">KEEP IT <span>HANDSOME</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Find Us</a></li>
+    <li><a href="tel:+6590663431" class="nav-cta">Call Us</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Barbershop · Tampines HQ</span>
+    </div>
+    <h1 class="hero-title">
+      KEEP<br>IT<br>
+      <span class="gold">HAND</span><span class="outline">SOME.</span>
+    </h1>
+    <p class="hero-desc">Tampines' neighbourhood barbershop for fresh fades, clean cuts, and good vibes. Walk in, grab a queue number, and leave looking sharp — no appointment needed.</p>
+    <div class="hero-actions">
+      <a href="tel:+6590663431" class="btn-gold">📞 &nbsp; Call: 9066 3431</a>
+      <a href="#services" class="btn-ghost-g">View Prices</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n">4.4★</span><span class="hstat-l">Google Rating</span></div>
+      <div class="hstat"><span class="hstat-n">$20</span><span class="hstat-l">Normal Cut From</span></div>
+      <div class="hstat"><span class="hstat-n">10PM</span><span class="hstat-l">Open Late</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="walkin-card">
+      <div class="wc-icon">💈</div>
+      <div class="wc-body">
+        <span class="wc-title">Walk-ins welcome · No appointment needed</span>
+        <span class="wc-sub">Grab your queue number at the entrance and relax</span>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="pc"><div class="pc-type">Adult</div><div class="pc-name">Gentleman Fade</div><div class="pc-price">$32</div></div>
+      <div class="pc"><div class="pc-type">Adult</div><div class="pc-name">Normal Cut</div><div class="pc-price">$20</div></div>
+      <div class="pc"><div class="pc-type">Junior</div><div class="pc-name">Gentleman Fade</div><div class="pc-price">$22</div></div>
+      <div class="pc"><div class="pc-type">Pioneer 65+</div><div class="pc-name">Normal Cut</div><div class="pc-price">$12</div></div>
+    </div>
+    <div class="rev-snippet">
+      <div class="rs-stars">★★★★★</div>
+      <p class="rs-text">"My go-to barber for fades once to twice a month — never been disappointed. Good vibes, good music, friendly staff."</p>
+      <span class="rs-name">— Google Reviewer</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item">Walk-ins only · No booking needed</div>
+  <div class="strip-item">Open till 10pm most nights</div>
+  <div class="strip-item">Air-conditioned</div>
+  <div class="strip-item">Fade specialists</div>
+  <div class="strip-item">Hair tattoos available</div>
+</div>
+
+<section class="services" id="services">
+  <div class="sec-label">Services & Pricing</div>
+  <h2 class="sec-title">EVERY CUT, <span class="outline">EVERY PRICE.</span></h2>
+  <div class="svc-grid">
+    <div class="svc-cell"><div class="sc-num">01</div><div class="sc-name">Gentleman Fade</div><div class="sc-price">$32 <span>Adult</span> · $22 <span>Junior</span></div><p class="sc-desc">Signature precision fade from skin to scissor. Bring a reference photo — the team can replicate any style.</p></div>
+    <div class="svc-cell"><div class="sc-num">02</div><div class="sc-name">Normal Cut</div><div class="sc-price">$20 <span>Adult</span> · $16 <span>Junior</span> · $12 <span>Pioneer</span></div><p class="sc-desc">A clean, reliable haircut at an honest price. Affordable for the whole family.</p></div>
+    <div class="svc-cell"><div class="sc-num">03</div><div class="sc-name">Hair Tattoo</div><div class="sc-price">$5 <span>per side</span></div><p class="sc-desc">Custom designs shaved into your hairline — geometric, initials, or freestyle. Bring your design idea.</p></div>
+    <div class="svc-cell"><div class="sc-num">04</div><div class="sc-name">Trim & Lineup</div><div class="sc-price">from $6</div><p class="sc-desc">Quick edge-up or trim to keep your look sharp between full haircuts.</p></div>
+    <div class="svc-cell"><div class="sc-num">05</div><div class="sc-name">Clean Shave</div><div class="sc-price">up to $20</div><p class="sc-desc">Full head shave or clean razor finish — smooth and precise.</p></div>
+    <div class="svc-cell"><div class="sc-num">06</div><div class="sc-name">Kids' Cut</div><div class="sc-price">$16 <span>Junior rates</span></div><p class="sc-desc">Patient, friendly barbers who work well with younger customers. Priced affordably for families.</p></div>
+  </div>
+</section>
+
+<section class="about">
+  <div>
+    <div class="about-label">About Keep It Handsome</div>
+    <h2 class="about-title">TAMPINES'<br><span class="gold">FADE SPOT.</span></h2>
+    <p class="about-text">Keep It Handsome Barbershop has built a loyal following in Tampines through consistent quality and a genuinely relaxed atmosphere. The shop runs on a walk-in queue system — grab your number at the door, kick back with the music, and your barber will call you when ready.</p>
+    <p class="about-text">Known for their fade work, the team takes their time with every customer. Barber Syukri has built a following for his precision and detail.</p>
+    <ul class="about-list">
+      <li>Precision fades, normal cuts, hair tattoos, trims, and clean shaves</li>
+      <li>Walk-in queue at the door — no booking app or calls required</li>
+      <li>Affordable rates for all ages including juniors and pioneers</li>
+      <li>Air-conditioned with a chill Malay rock soundtrack</li>
+      <li>Open late — perfect for after-work or after-school visits</li>
+    </ul>
+  </div>
+  <div class="about-facts">
+    <div class="fact"><span class="fact-label">Google Rating</span><span class="fact-val">4.4 ★</span></div>
+    <div class="fact"><span class="fact-label">Customer Reviews</span><span class="fact-val">218+</span></div>
+    <div class="fact"><span class="fact-label">Normal Cut from</span><span class="fact-val">$20</span></div>
+    <div class="fact"><span class="fact-label">Open Until</span><span class="fact-val">10:00 PM</span></div>
+    <div class="fact"><span class="fact-label">Appointment Required</span><span class="fact-val">Never</span></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-head">
+    <div>
+      <div class="sec-label">Customer Reviews</div>
+      <h2 class="sec-title" style="margin-bottom:0">WHAT THEY <span class="outline">SAY.</span></h2>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:0.04em;color:var(--hunter)">4.4 ★</div>
+      <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600">218 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">My go-to barber for fades once to twice a month — never been disappointed. Good vibes, good music, friendly staff. Air-conditioned too, which is a nice touch.</p><span class="rev-name">— Google Reviewer</span></div>
+    <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">Been going here for more than 3 years — most of the barbers are friendly, consistent and skillful. Great shop for fades, they really know what they're doing. My go-to every month.</p><span class="rev-name">— Google Reviewer</span></div>
+    <div class="rev"><div class="rev-stars">★★★★★</div><p class="rev-text">Barber Syukri was amazing and really skilled at his craft. Great in fade cuts and very patient and detailed. The attention to detail is excellent — they even shape your hairline perfectly.</p><span class="rev-name">— ThreeBestRated Reviewer</span></div>
+  </div>
+</section>
+
+<section class="info" id="visit">
+  <div>
+    <h3 class="info-title">Opening Hours</h3>
+    <ul class="hours-list">
+      <li><span>Monday</span><span>11:00 am – 10:00 pm</span></li>
+      <li><span>Tuesday</span><span>11:00 am – 10:00 pm</span></li>
+      <li><span>Wednesday</span><span>11:00 am – 10:00 pm</span></li>
+      <li><span>Thursday</span><span>11:00 am – 10:00 pm</span></li>
+      <li><span>Friday</span><span>2:30 pm – 10:00 pm</span></li>
+      <li><span>Saturday</span><span>11:00 am – 9:30 pm</span></li>
+      <li><span>Sunday</span><span>11:00 am – 10:00 pm</span></li>
+    </ul>
+    <div class="hours-note">💈 Walk-in only — collect your queue number at the entrance door when you arrive.</div>
+  </div>
+  <div>
+    <h3 class="info-title">Find Us</h3>
+    <div class="addr-box">
+      <strong>Keep It Handsome Barbershop</strong>
+      Blk 820 Tampines Street 81, #01-508<br>
+      Tampines Polyview, Singapore 520820<br><br>
+      🚇 Near Tampines MRT · Ground floor HDB
+    </div>
+    <div class="cbtns">
+      <a href="https://wa.me/6590663431" target="_blank" class="cbtn cbtn-wa">💬 &nbsp; WhatsApp: 9066 3431</a>
+      <a href="tel:+6590663431" class="cbtn cbtn-tel">📞 &nbsp; Call: 9066 3431</a>
+      <a href="https://instagram.com/keep_it_handsome_barbershop_sg" target="_blank" class="cbtn cbtn-ig">📷 &nbsp; Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-label">✦ No appointment needed</div>
+  <h2 class="cta-title">WALK IN.<br>WALK OUT <span class="gold">FRESH.</span></h2>
+  <p class="cta-sub">Open daily in Tampines — just show up, grab a number, and we'll handle the rest.</p>
+  <div class="cta-btns">
+    <a href="https://maps.google.com/?q=820+Tampines+Street+81+%2301-508+Singapore" target="_blank" class="btn-gold-cta">📍 &nbsp; Get Directions</a>
+    <a href="tel:+6590663431" class="btn-out-h">📞 &nbsp; Call Us</a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">KEEP IT HANDSOME</span>
+  <span>Blk 820 Tampines St 81, #01-508 · S520820</span>
+  <span>Mon–Thu & Sun 11am–10pm · Fri 2:30pm · Sat 11am–9:30pm</span>
+</footer>
+
+</body>
+</html>
